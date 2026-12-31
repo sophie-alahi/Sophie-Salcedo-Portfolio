@@ -1,0 +1,295 @@
+.projectsSection {
+  overflow-x: clip;
+}
+
+.galleryWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+}
+
+.galleryWrapper:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: var(--radius-lg);
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-block: 1rem 1.25rem;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.viewportDragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* Invisible spacer that sizes the carousel height cleanly to match the active card */
+.heightSpacer {
+  margin-inline: auto;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Soft edge fades so peeking cards blend cleanly into the background */
+.edgeFadeLeft,
+.edgeFadeRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(24px, 6vw, 88px);
+  z-index: 4;
+  pointer-events: none;
+  transition: background var(--duration-normal) var(--ease-out);
+}
+
+.edgeFadeLeft {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-page) 0%, transparent 100%);
+}
+
+.edgeFadeRight {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-page) 0%, transparent 100%);
+}
+
+.slide {
+  position: absolute;
+  top: 1rem;
+  bottom: 1.25rem;
+  left: 50%;
+  display: flex;
+  align-items: stretch;
+  will-change: transform, opacity;
+  z-index: 1;
+}
+
+.slideAnimated {
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms var(--ease-out);
+}
+
+.slideActive {
+  z-index: 3;
+}
+
+.slidePeek {
+  z-index: 2;
+  cursor: pointer;
+}
+
+.slidePeek:hover {
+  opacity: 0.8 !important;
+}
+
+.slidePeek a {
+  pointer-events: none;
+}
+
+.card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform var(--duration-normal) var(--ease-out),
+    box-shadow var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out),
+    background-color var(--duration-normal) var(--ease-out);
+}
+
+.slideActive .card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-strong);
+}
+
+.slideActive .card:hover [data-preview-card] {
+  transform: scale(1.015);
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: clamp(1.15rem, 2.5vw, 1.65rem);
+}
+
+.category {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: color var(--duration-normal) var(--ease-out);
+}
+
+.title {
+  font-size: clamp(1.12rem, 2vw, 1.3rem);
+  letter-spacing: -0.015em;
+}
+
+.description {
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin-top: 0.25rem;
+}
+
+.tag {
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  transition: background-color var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out),
+    color var(--duration-normal) var(--ease-out);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  transition: border-color var(--duration-normal) var(--ease-out);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-height: 36px;
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.linkPrimary {
+  color: var(--accent);
+}
+
+.link:hover {
+  color: var(--accent-hover);
+}
+
+/* Left & Right Floating Gallery Arrows */
+.arrowBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-navbar);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-float);
+  transition: border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-normal) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.arrowBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.arrowBtn:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.arrowLeft {
+  left: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.arrowRight {
+  right: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+/* Slide Indicators */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+}
+
+.dotBtn {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--border-strong);
+  transition: width 320ms var(--ease-out),
+    background-color var(--duration-normal) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.dotBtn:hover {
+  background-color: var(--accent);
+  transform: scale(1.1);
+}
+
+.dotBtnActive {
+  width: 28px;
+  background-color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .arrowBtn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .arrowLeft {
+    left: 0.45rem;
+  }
+
+  .arrowRight {
+    right: 0.45rem;
+  }
+
+  .edgeFadeLeft,
+  .edgeFadeRight {
+    width: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slideAnimated,
+  .dotBtn {
+    transition: none;
+  }
+}

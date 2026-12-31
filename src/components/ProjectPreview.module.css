@@ -1,0 +1,360 @@
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  transition: background-color var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out);
+}
+
+.browser {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform var(--duration-normal) var(--ease-out),
+    background-color var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out);
+}
+
+.browserBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg-page);
+  transition: background-color var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out);
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--border-strong);
+}
+
+.dotAccent {
+  background-color: var(--accent);
+}
+
+.barTitle {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.canvas {
+  flex: 1;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* Dashboard variant */
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.statTile {
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.statLabel {
+  font-size: 0.58rem;
+  color: var(--text-muted);
+}
+
+.statNum {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.chartBox {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-page);
+  padding: 0.5rem;
+  display: flex;
+  align-items: stretch;
+}
+
+.chartSvg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Planner variant */
+.plannerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.miniTitle {
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.miniMeta {
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.progressTrack {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.progressFill {
+  width: 72%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background-color: var(--accent);
+}
+
+.taskList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.taskRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.42rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-page);
+}
+
+.taskLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.66rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.checkBox {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1.5px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.checkBoxDone {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.taskTime {
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial variant */
+.editorialGrid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 0.7rem;
+}
+
+.editorialLead {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.editorialHeadline {
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.accentRule {
+  width: 34px;
+  height: 3px;
+  background-color: var(--accent);
+  border-radius: 2px;
+}
+
+.copyLine {
+  height: 6px;
+  border-radius: 3px;
+  background-color: var(--border);
+}
+
+.copyLineShort {
+  width: 72%;
+}
+
+.editorialArt {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(145deg, var(--bg-subtle) 0%, var(--border) 100%);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0.55rem;
+}
+
+.archShape {
+  position: absolute;
+  inset: 14% 16% -8% 16%;
+  border-radius: 999px 999px 0 0;
+  border: 1.5px solid var(--text-muted);
+  opacity: 0.35;
+}
+
+.archAccent {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  opacity: 0.85;
+}
+
+/* Palette variant */
+.swatchGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.swatchColor {
+  height: 36px;
+}
+
+.swatchCode {
+  padding: 0.25rem 0.35rem;
+  font-size: 0.56rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background-color: var(--bg-page);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.tokenSamples {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-page);
+}
+
+.sampleText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.sampleHeading {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.sampleRatio {
+  font-size: 0.58rem;
+  color: var(--text-muted);
+}
+
+.editorialCopyGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.editorialLinesGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.swatchLight {
+  background-color: #f8fafc;
+}
+
+.swatchDark {
+  background-color: #111113;
+}
+
+.swatchMagenta {
+  background-color: #db2777;
+}
+
+.swatchPink {
+  background-color: #f472b6;
+}
+
+.sampleBtn {
+  padding: 0.35rem 0.65rem;
+  border-radius: 4px;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-family: var(--font-heading);
+  font-size: 0.6rem;
+  font-weight: 600;
+  white-space: nowrap;
+}

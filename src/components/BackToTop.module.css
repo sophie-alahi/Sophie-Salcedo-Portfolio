@@ -1,0 +1,60 @@
+.floatingBtn {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-float);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.visible {
+  opacity: 0.72;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.visible:focus-visible {
+  opacity: 1;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Desktop hover devices: keep low opacity until hovered so it never distracts */
+@media (hover: hover) and (pointer: fine) {
+  .visible {
+    opacity: 0.32;
+  }
+
+  .visible:hover {
+    opacity: 1;
+    border-color: var(--accent);
+    color: var(--accent);
+    background-color: var(--bg-surface);
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 720px) {
+  .floatingBtn {
+    right: 1rem;
+    bottom: 1rem;
+    width: 44px;
+    height: 44px;
+  }
+}

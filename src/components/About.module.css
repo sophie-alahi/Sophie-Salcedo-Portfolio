@@ -1,0 +1,80 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.bio {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.bioText {
+  font-size: 1rem;
+  line-height: 1.72;
+}
+
+.skillsPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.35rem, 3vw, 2rem);
+  transition: background-color var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out);
+}
+
+.skillGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skillGroup + .skillGroup {
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border);
+  transition: border-color var(--duration-normal) var(--ease-out);
+}
+
+.groupTitle {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.badgeList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.badge {
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.48rem 0.8rem;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  cursor: default;
+  user-select: none;
+  transition: box-shadow var(--duration-normal) var(--ease-out),
+    background-color var(--duration-normal) var(--ease-out);
+}
+
+.badge:hover {
+  box-shadow: var(--accent-glow);
+  background-color: var(--bg-surface);
+}
+
+@media (max-width: 820px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
