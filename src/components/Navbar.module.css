@@ -20,6 +20,9 @@
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-family: var(--font-heading);
   font-size: 1.08rem;
   font-weight: 700;
@@ -32,6 +35,27 @@
 
 .brand:hover {
   color: var(--accent);
+}
+
+.logoMark {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  background-color: var(--text-primary);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.brand:hover .logoMark {
+  background-color: var(--accent);
+  transform: scale(1.06);
 }
 
 .desktopNav {

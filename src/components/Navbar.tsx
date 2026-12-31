@@ -65,11 +65,21 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
     setMenuOpen(false);
   };
 
+  const logoUrl = `${import.meta.env.BASE_URL}assets/aistudio/pixelated-signature-white_fd863fd5.png`;
+
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
         <a href="#top" className={styles.brand} onClick={handleLinkClick}>
-          {DEVELOPER.name}
+          <span
+            className={styles.logoMark}
+            style={{
+              maskImage: `url("${logoUrl}")`,
+              WebkitMaskImage: `url("${logoUrl}")`,
+            }}
+            aria-hidden="true"
+          />
+          <span>{DEVELOPER.name}</span>
         </a>
 
         <nav className={styles.desktopNav} aria-label="Primary navigation">
